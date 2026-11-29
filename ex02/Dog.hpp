@@ -1,8 +1,6 @@
 #ifndef DOG_HPP
 # define DOG_HPP
 
-# include <iostream>
-# include <string>
 # include "AAnimal.hpp"
 # include "Brain.hpp"
 
@@ -14,10 +12,13 @@ class Dog : public AAnimal
         Dog& operator=(const Dog& other);
         ~Dog();
 
-        void makeSound() const; // same signature as the base one -> overrides it
+        void makeSound() const;
+
+        void        setIdea(int index, const std::string& idea);
+        std::string getIdea(int index) const;
 
     private:
-        // PSEUDOCODE: Brain* brain;   // owned pointer -> Dog news/deletes it
+        Brain* _brain;
 };
 
 #endif

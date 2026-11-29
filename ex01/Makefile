@@ -3,13 +3,14 @@ CXX      = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 SRCS     = main.cpp Brain.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
 OBJS     = $(SRCS:.cpp=.o)
+HDRS     = $(wildcard *.hpp)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp
+%.o: %.cpp $(HDRS)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:

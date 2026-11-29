@@ -1,19 +1,16 @@
+#include <iostream>
 #include "Brain.hpp"
 
 Brain::Brain()
 {
     std::cout << "Brain default constructor called" << std::endl;
-    // PSEUDOCODE: nothing required (std::string defaults to "").
-    //   Optionally: for i in 0..99: ideas[i] <- "idea " + i
 }
 
 Brain::Brain(const Brain& other)
 {
     std::cout << "Brain copy constructor called" << std::endl;
-    // PSEUDOCODE: for i in 0..99: ideas[i] <- other.ideas[i]
-    //   An array of std::string is copied element by element; each
-    //   string owns its characters, so this is already a deep copy.
-    (void)other;
+    for (int i = 0; i < kIdeas; i++)
+        _ideas[i] = other._ideas[i];
 }
 
 Brain& Brain::operator=(const Brain& other)
@@ -21,7 +18,8 @@ Brain& Brain::operator=(const Brain& other)
     std::cout << "Brain copy assignment operator called" << std::endl;
     if (this != &other)
     {
-        // PSEUDOCODE: for i in 0..99: ideas[i] <- other.ideas[i]
+        for (int i = 0; i < kIdeas; i++)
+            _ideas[i] = other._ideas[i];
     }
     return *this;
 }
@@ -29,4 +27,18 @@ Brain& Brain::operator=(const Brain& other)
 Brain::~Brain()
 {
     std::cout << "Brain destructor called" << std::endl;
+}
+
+void Brain::setIdea(int index, const std::string& idea)
+{
+    if (index < 0 || index >= kIdeas)
+        return;
+    _ideas[index] = idea;
+}
+
+std::string Brain::getIdea(int index) const
+{
+    if (index < 0 || index >= kIdeas)
+        return "";
+    return _ideas[index];
 }

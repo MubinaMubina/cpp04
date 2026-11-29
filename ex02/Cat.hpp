@@ -1,8 +1,6 @@
 #ifndef CAT_HPP
 # define CAT_HPP
 
-# include <iostream>
-# include <string>
 # include "AAnimal.hpp"
 # include "Brain.hpp"
 
@@ -14,10 +12,13 @@ class Cat : public AAnimal
         Cat& operator=(const Cat& other);
         ~Cat();
 
-        void makeSound() const; // same signature as the base one -> overrides it
+        void makeSound() const;
+
+        void        setIdea(int index, const std::string& idea);
+        std::string getIdea(int index) const;
 
     private:
-        // PSEUDOCODE: Brain* brain;   // owned pointer -> Cat news/deletes it
+        Brain* _brain;
 };
 
 #endif

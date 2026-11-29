@@ -1,21 +1,15 @@
+#include <iostream>
 #include "Dog.hpp"
 
-Dog::Dog() : Animal()
+Dog::Dog() : Animal(), _brain(new Brain())
 {
     std::cout << "Dog default constructor called" << std::endl;
-    // PSEUDOCODE: brain <- new Brain()   (this Dog OWNS its brain)
-    type = "Dog"; // derived class names itself
+    type = "Dog";
 }
 
-Dog::Dog(const Dog& other) : Animal(other)
+Dog::Dog(const Dog& other) : Animal(other), _brain(new Brain(*other._brain))
 {
     std::cout << "Dog copy constructor called" << std::endl;
-    // PSEUDOCODE: brain <- new Brain(*other.brain)
-    //   DEEP copy: a brand-new Brain filled from other's. Writing
-    //   `brain <- other.brain` would share one Brain between two Dogs
-    //   -> double delete + changes visible in both copies.
-    //   (Animal(other) already copied `type`)
-    (void)other;
 }
 
 Dog& Dog::operator=(const Dog& other)
@@ -24,10 +18,7 @@ Dog& Dog::operator=(const Dog& other)
     if (this != &other)
     {
         Animal::operator=(other);
-        // PSEUDOCODE:
-        //   delete brain                      (free the OLD brain, else leak)
-        //   brain <- new Brain(*other.brain)  (deep copy the new one)
-        // the `this != &other` guard above protects against `a = a`
+        *_brain = *other._brain;
     }
     return *this;
 }
@@ -35,10 +26,20 @@ Dog& Dog::operator=(const Dog& other)
 Dog::~Dog()
 {
     std::cout << "Dog destructor called" << std::endl;
-    // PSEUDOCODE: delete brain   (whoever `new`s it must `delete` it)
+    delete _brain;
 }
 
 void Dog::makeSound() const
 {
-    // PSEUDOCODE: print "Woof" (a Dog makes its own sound)
+    std::cout << "Woof !" << std::endl;
+}
+
+void Dog::setIdea(int index, const std::string& idea)
+{
+    _brain->setIdea(index, idea);
+}
+
+std::string Dog::getIdea(int index) const
+{
+    return _brain->getIdea(index);
 }
